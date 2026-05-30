@@ -120,18 +120,20 @@ const experience = [
 
 const education = [
   {
-    school: 'University of Toronto',
-    degree: 'Bachelor of Business Administration',
-    mark: 'UT',
-    logo: uTorontoLogo,
-    accent: '#9ab7ff',
-  },
-  {
     school: 'Ivey Business School at Western University',
     degree: 'Master of Business Administration',
+    date: 'Feb 2026 - Mar 2027',
     mark: 'I',
     logo: iveyLogo,
     accent: '#235e47',
+  },
+  {
+    school: 'University of Toronto',
+    degree: "Bachelor's degree, Business Administration",
+    date: 'Sep 2018 - Aug 2022',
+    mark: 'UT',
+    logo: uTorontoLogo,
+    accent: '#9ab7ff',
   },
 ];
 
@@ -349,6 +351,8 @@ function FlowerRails() {
 }
 
 function LogoMark({ src, name, fallback, accent }) {
+  const showAccentInFront = name === 'Canada Revenue Agency';
+
   return (
     <Box
       sx={{
@@ -374,7 +378,8 @@ function LogoMark({ src, name, fallback, accent }) {
           height: 34,
           borderRadius: '50%',
           bgcolor: accent,
-          opacity: 0.26,
+          opacity: showAccentInFront ? 0.34 : 0.26,
+          zIndex: showAccentInFront ? 2 : 0,
         },
       }}
     >
@@ -386,13 +391,14 @@ function LogoMark({ src, name, fallback, accent }) {
           sx={{
             position: 'relative',
             display: 'block',
+            zIndex: 1,
             maxWidth: '88%',
             maxHeight: '72%',
             objectFit: 'contain',
           }}
         />
       ) : (
-        <Box component="span" sx={{ position: 'relative' }}>
+        <Box component="span" sx={{ position: 'relative', zIndex: 1 }}>
           {fallback}
         </Box>
       )}
@@ -483,20 +489,39 @@ function EducationRow({ item }) {
         accent={item.accent}
       />
       <Box>
-        <Typography component="h3" variant="h3" sx={{ fontSize: 17, fontWeight: 650 }}>
-          {item.school}
-        </Typography>
-        <Typography
-          sx={{
-            mt: 1,
-            color: '#263955',
-            fontSize: 16,
-            fontWeight: 520,
-            lineHeight: 1.25,
-          }}
+        <Stack
+          direction={{ xs: 'column', md: 'row' }}
+          justifyContent="space-between"
+          gap={1}
+          sx={{ alignItems: { xs: 'flex-start', md: 'baseline' } }}
         >
-          {item.degree}
-        </Typography>
+          <Box sx={{ minWidth: 0 }}>
+            <Typography component="h3" variant="h3" sx={{ fontSize: 17, fontWeight: 650 }}>
+              {item.school}
+            </Typography>
+            <Typography
+              sx={{
+                mt: 1,
+                color: '#263955',
+                fontSize: 16,
+                fontWeight: 520,
+                lineHeight: 1.25,
+              }}
+            >
+              {item.degree}
+            </Typography>
+          </Box>
+          <Typography
+            sx={{
+              color: '#9aa5b5',
+              fontSize: 13,
+              flex: '0 0 auto',
+              whiteSpace: 'nowrap',
+            }}
+          >
+            {item.date}
+          </Typography>
+        </Stack>
       </Box>
     </Box>
   );
@@ -521,9 +546,6 @@ function ResumePage() {
         >
           <Box>
             <SectionKicker>Resume</SectionKicker>
-            <Typography sx={{ mt: 1, color: '#667085', fontSize: 15 }}>
-              A clean embedded view of Vasudha&apos;s resume.
-            </Typography>
           </Box>
           <Button
             href="/vasudha-ananth-resume.pdf"
@@ -780,10 +802,14 @@ function App() {
                 userSelect: 'none',
                 width: { xs: 520, sm: 680, md: 760 },
                 maxWidth: { xs: '72vw', sm: '64vw', md: '58vw' },
-                right: { xs: -120, sm: 12, md: 70 },
-                bottom: { xs: 18, sm: 0, md: -12 },
+                right: { xs: -72, sm: 78, md: 132 },
+                bottom: { xs: 10, sm: -8, md: -18 },
                 opacity: { xs: 0.2, sm: 0.34, md: 0.42 },
                 mixBlendMode: 'multiply',
+                WebkitMaskImage:
+                  'radial-gradient(ellipse 76% 62% at 62% 62%, #000 42%, rgba(0,0,0,0.82) 60%, transparent 86%)',
+                maskImage:
+                  'radial-gradient(ellipse 76% 62% at 62% 62%, #000 42%, rgba(0,0,0,0.82) 60%, transparent 86%)',
               }}
             />
             <Box sx={{ maxWidth: 650, position: 'relative', zIndex: 1 }}>
@@ -912,9 +938,8 @@ function App() {
           <Box
             component="section"
             sx={{
-              py: { xs: 7, md: 8 },
-              borderTop: '1px solid',
-              borderColor: 'divider',
+              pt: { xs: 5, md: 6 },
+              pb: { xs: 7, md: 8 },
             }}
           >
             <SectionKicker>Education</SectionKicker>
