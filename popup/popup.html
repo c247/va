@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>PromptPrint</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <h1>PromptPrint</h1>
+        <p>AI impact tracker</p>
+      </div>
+      <span class="status">Local</span>
+    </header>
+
+    <main>
+      <section class="summary" aria-label="Impact summary">
+        <div class="metric primary water-card">
+          <span class="label">Water</span>
+          <strong id="water">0 mL</strong>
+          <small id="waterHint">Tracked from LLM chats</small>
+        </div>
+        <div class="metric">
+          <span class="label">Carbon</span>
+          <strong id="co2e">0 g</strong>
+        </div>
+        <div class="metric">
+          <span class="label">Tree time</span>
+          <strong id="trees">0 hours</strong>
+        </div>
+        <div class="metric">
+          <span class="label">Energy</span>
+          <strong id="energy">0 Wh</strong>
+        </div>
+      </section>
+
+      <section class="toolbar" aria-label="Range">
+        <button id="showAll" class="segmented active" type="button">All time</button>
+        <button id="showToday" class="segmented" type="button">Today</button>
+      </section>
+
+      <section class="section">
+        <div class="section-heading">
+          <h2>Recent interactions</h2>
+          <span id="requestCount">0 requests</span>
+        </div>
+        <ol id="records" class="records">
+          <li class="empty">No interactions recorded yet.</li>
+        </ol>
+      </section>
+
+      <details class="section assumptions-shell">
+        <summary class="section-heading">
+          <h2>Impact assumptions</h2>
+          <span>Editable</span>
+        </summary>
+        <form id="assumptionsForm" class="assumptions">
+          <div class="preset-row" aria-label="Assumption presets">
+            <button class="preset active" data-preset="balanced" type="button">Balanced</button>
+            <button class="preset" data-preset="light" type="button">Light</button>
+            <button class="preset" data-preset="heavy" type="button">Heavy</button>
+          </div>
+          <label>
+            <span>Prompt Wh / 1k</span>
+            <input id="inputWh" name="inputWhPer1kTokens" type="number" min="0" step="0.01">
+          </label>
+          <label>
+            <span>Response Wh / 1k</span>
+            <input id="outputWh" name="outputWhPer1kTokens" type="number" min="0" step="0.01">
+          </label>
+          <label>
+            <span>kg CO2e / kWh</span>
+            <input id="gridCarbon" name="gridKgCo2ePerKwh" type="number" min="0" step="0.001">
+          </label>
+          <label>
+            <span>Water mL / Wh</span>
+            <input id="waterFactor" name="waterMlPerWh" type="number" min="0" step="0.1">
+          </label>
+          <label>
+            <span>Tree kg CO2e / yr</span>
+            <input id="treeFactor" name="treeKgCo2ePerYear" type="number" min="0" step="0.1">
+          </label>
+          <div class="actions">
+            <button class="primary-button" type="submit">Save</button>
+            <button id="resetData" class="secondary-button" type="button">Reset data</button>
+          </div>
+        </form>
+      </details>
+
+      <p class="note">
+        Values are estimates. Prompt content is not stored.
+      </p>
+    </main>
+
+    <script src="popup.js"></script>
+  </body>
+</html>
